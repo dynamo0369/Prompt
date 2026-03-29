@@ -15,50 +15,72 @@ FloorPlanTo3D is structured into two main parts:
 
 2.  **Unity Application**: A dynamic application that utilizes the API to construct a 3D scene from the analyzed 2D floor plan images, enabling users to customize their virtual environment.
 
+## New 5-Stage Structural Pipeline Output
+
+The API now returns a rubric-aligned payload under `pipeline` with:
+
+1. `stage_1_floor_plan_parsing`
+2. `stage_2_geometry_reconstruction`
+3. `stage_3_model_generation`
+4. `stage_4_material_tradeoff`
+5. `stage_5_explainability`
+
+This includes wall graph reconstruction, room fallback handling, 3D-ready primitives, weighted material ranking, and human-readable justification for each recommendation.
+
+Quick validation commands:
+
+```bash
+python test_upload.py
+cd FloorPlanTo3D-API
+python -m unittest discover -s tests -p "test_*.py"
+```
+
 ## Installation
 
-To set up and run the project, follow these steps:
+This workspace already includes both the Unity client and the API in `FloorPlanTo3D-API/`.
 
-1.  **Clone the pre-trained model and API Repo from here**: [FloorPlanTo3D-API](https://github.com/fadyazizz/FloorPlanTo3D-API).
+1.  **Create and activate Python environment** (recommended Python 3.6.13 to match TensorFlow 1.15):
 
-```
-git clone https://github.com/fadyazizz/FloorPlanTo3D-API
+```bash
 cd FloorPlanTo3D-API
-
+python -m venv .venv
+.venv\Scripts\activate
 ```
 
-2.  **Create and activate a new conda environment**:
+2.  **Install API dependencies**:
 
-```
-
-conda create --name imageTo3D python=3.6.13
-
-conda activate imageTo3D
-
-```
-
-3.  **Install dependencies**:
-
-```
-
-
+```bash
 pip install -r requirements.txt
-
 ```
 
-4.  **Download the deep learning model weights** from the following link and insert them into the `weights` folder:
+3.  **Place model weights** at:
 
-[Deep Learning Model Weights](https://drive.google.com/file/d/14fDV0b_sKDg0_DkQBTyO1UaT6mHrW9es/view?usp=sharing)
-
-5.  **Start the server**:
-
+```text
+FloorPlanTo3D-API/weights/maskrcnn_15_epochs.h5
 ```
 
+4.  **Run API server**:
+
+```bash
 python application.py
-
 ```
 
-These steps will prepare your environment for using the API. While the API can be accessed with any client, for a fully integrated experience, we recommend using our Unity application, located in the Unity directory (Unity engine installation required).
+5.  **Check API health**:
+
+```bash
+curl http://localhost:5000/health
+```
+
+6.  **Run smoke and pipeline tests**:
+
+```bash
+cd ..
+python test_upload.py
+cd FloorPlanTo3D-API
+python -m unittest discover -s tests -p "test_*.py"
+```
+
+For Unity usage, open this workspace in Unity Hub/Editor and run the client scene after the API is running locally.
 
 ## Customization Features (Our Unity Client)
 

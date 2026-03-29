@@ -201,64 +201,6 @@ This forces specific, evidence-backed output that scores well on the Explainabil
 
 ---
 
-## 🖥️ Ubuntu 22.04 Dev Environment Setup
-
-```bash
-# 1. Python environment
-sudo apt update && sudo apt install -y python3.11 python3.11-venv python3-pip
-python3.11 -m venv .venv && source .venv/bin/activate
-
-# 2. Core CV + geometry stack
-pip install opencv-python-headless numpy shapely scipy scikit-image
-
-# 3. LLM
-pip install openai anthropic  # use whichever API you have keys for
-
-# 4. 3D export (optional Open3D path)
-pip install open3d
-
-# 5. PDF report generation (optional extension)
-pip install fpdf2 reportlab
-
-# 6. Web server for Three.js viewer
-pip install fastapi uvicorn jinja2 python-multipart
-
-# 7. Data handling
-pip install pandas pydantic
-
-# 8. Node.js for Three.js (if building standalone viewer)
-curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
-sudo apt install -y nodejs
-```
-
-### Folder Structure
-```
-asis/
-├── pipeline/
-│   ├── stage1_parser.py          # OpenCV wall/room detection
-│   ├── stage2_geometry.py        # Graph reconstruction, load-bearing
-│   ├── stage3_model.py           # 3D extrusion, Three.js data export
-│   ├── stage4_materials.py       # Tradeoff scoring, ranked recommendations
-│   └── stage5_explain.py         # LLM explanation generation
-├── viewer/
-│   ├── index.html                # Three.js browser viewer
-│   └── static/
-├── api/
-│   └── main.py                   # FastAPI server (upload image → full pipeline)
-├── data/
-│   ├── materials.json            # Starter material database
-│   ├── floor_plans/              # Plan A, B, C images
-│   └── outputs/                  # Per-run JSON + 3D data
-├── reports/
-│   └── cost_breakdown.py         # Optional PDF export
-├── tests/
-│   └── test_all_plans.py         # Run all 3 plans, assert no crashes
-├── architecture_diagram.png
-└── README.md
-```
-
----
-
 ## 🔧 Stage 1 — OpenCV Parser Starter Logic
 
 ```python
@@ -368,18 +310,6 @@ Load-bearing walls render in a different color for visual clarity.
 - [ ] Material scoring formula explanation
 - [ ] Sample output screenshots (all 3 plans)
 - [ ] Future Scope section
-
----
-
-## 🌐 Web3 Bonus (Optional +25 Marks)
-
-**Meaningful integration idea for ASIS:**
-> Deploy a Soroban smart contract that **records material recommendations on-chain** per floor plan hash. Architects can verify the AI's recommendation history is immutable. Frontend lets user query past recommendations by plan hash.
-
-This is "meaningful" because it connects directly to the pipeline output — not just storing a random log.
-
-**Stack:** React + Tailwind (frontend) · Soroban (Rust smart contract) · Stellar-SDK (integration)
-**Submit at:** https://www.risein.com/programs/hackathon-project-submission-stellar?referral=JEtvo
 
 ---
 
